@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visit Mauritania V25</title>
+<title>Visit Mauritania V26</title>
 <style>
 body{margin:0;background:#0a0a0a;color:white;font-family:sans-serif;text-align:center}
 .top{padding:10px;background:#111;position:sticky;top:0;z-index:99}
@@ -15,6 +15,11 @@ body{margin:0;background:#0a0a0a;color:white;font-family:sans-serif;text-align:c
 .box h3{color:#d4af37}
 .btn{background:#d4af37;color:black;border:0;padding:14px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;margin-top:8px}
 select{padding:10px;border-radius:10px;width:100%;margin-top:8px}
+/* العداد الفخم */
+.counter-box{background:linear-gradient(135deg,#1a1a00,#000);border:2px solid #d4af37;border-radius:25px;padding:25px;margin:15px;box-shadow:0 0 30px #d4af37}
+.counter-num{font-size:65px;font-weight:900;color:#d4af37;text-shadow:0 0 20px #d4af37;line-height:1}
+.counter-label{font-size:18px;color:#fff;margin-top:5px}
+.counter-sub{font-size:13px;color:#aaa}
 </style>
 </head>
 <body>
@@ -23,7 +28,7 @@ select{padding:10px;border-radius:10px;width:100%;margin-top:8px}
 <button onclick="setLang('ar')">العربية</button>
 <button onclick="setLang('fr')">Français</button>
 <button onclick="setLang('en')">English</button>
-<h2 style="color:#d4af37;margin:5px">🇲🇷 Visit Mauritania V25</h2>
+<h2 style="color:#d4af37;margin:5px">🇲🇷 Visit Mauritania V26</h2>
 </div>
 
 <div class="clock" id="mainClock">00:00:00</div>
@@ -36,6 +41,14 @@ select{padding:10px;border-radius:10px;width:100%;margin-top:8px}
 <div><b data-ar="دبي" data-fr="Dubaï" data-en="Dubai">دبي</b><br><span id="t-dub">--:--</span></div>
 </div>
 
+<!-- العداد الفخم الكبير -->
+<div class="counter-box">
+<div style="font-size:30px">👑🔥</div>
+<div class="counter-num" id="visitCount">0</div>
+<div class="counter-label" data-ar="زائر شاف الموقع" data-fr="Visiteurs du site" data-en="Site Visitors">زائر شاف الموقع</div>
+<div class="counter-sub" id="visitMsg" data-ar="مرحبا بيك في موريتانيا" data-fr="Bienvenue en Mauritanie" data-en="Welcome to Mauritania">مرحبا بيك في موريتانيا</div>
+</div>
+
 <div class="box">
 <h3 data-ar="📍 موقعك و الشارع" data-fr="📍 Ta Position & Rue" data-en="📍 Your Location & Street">📍 موقعك و الشارع</h3>
 <p data-ar="اقمز و نوريك وين راك و الشارع تاعك" data-fr="Clique pour voir où tu es" data-en="Click to see where you are">اقمز و نوريك وين راك و الشارع تاعك</p>
@@ -45,49 +58,49 @@ select{padding:10px;border-radius:10px;width:100%;margin-top:8px}
 
 <div class="box">
 <h3 data-ar="🏨 فنادق قريبة" data-fr="🏨 Hôtels Proches" data-en="🏨 Nearby Hotels">🏨 فنادق قريبة</h3>
-<button class="btn" onclick="window.open('https://maps.google.com/?q=hotels+near+me')">Google Maps - Hotels</button>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=hotels+near+me')" data-ar="Google Maps - فنادق" data-fr="Google Maps - Hôtels" data-en="Google Maps - Hotels">Google Maps - فنادق</button>
 </div>
 
 <div class="box">
 <h3 data-ar="🏫 مدارس و جامعات" data-fr="🏫 Écoles & Universités" data-en="🏫 Schools & Universities">🏫 مدارس و جامعات</h3>
-<button class="btn" onclick="window.open('https://maps.google.com/?q=schools+near+me')">مدارس</button>
-<button class="btn" onclick="window.open('https://maps.google.com/?q=universities+in+Nouakchott')">جامعات نواكشوط</button>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=schools+near+me')" data-ar="مدارس" data-fr="Écoles" data-en="Schools">مدارس</button>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=universities+in+Nouakchott')" data-ar="جامعات نواكشوط" data-fr="Universités de Nouakchott" data-en="Nouakchott Universities">جامعات نواكشوط</button>
 </div>
 
 <div class="box">
 <h3 data-ar="✈️ مطارات" data-fr="✈️ Aéroports" data-en="✈️ Airports">✈️ مطارات</h3>
-<p>NKC - مطار نواكشوط أم التونسي<br>NDB - مطار نواذيبو<br>ATR - مطار أطار</p>
-<button class="btn" onclick="window.open('https://maps.google.com/?q=airports+Mauritania')">شوف المطارات</button>
+<p data-ar="NKC - مطار نواكشوط أم التونسي | NDB - مطار نواذيبو | ATR - مطار أطار" data-fr="NKC - Aéroport Nouakchott Oumtounsy | NDB - Aéroport Nouadhibou | ATR - Aéroport Atar" data-en="NKC - Nouakchott Oumtounsy Airport | NDB - Nouadhibou Airport | ATR - Atar Airport">NKC - مطار نواكشوط أم التونسي | NDB - مطار نواذيبو | ATR - مطار أطار</p>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=airports+Mauritania')" data-ar="شوف المطارات" data-fr="Voir les aéroports" data-en="See Airports">شوف المطارات</button>
 </div>
 
 <div class="box">
 <h3 data-ar="⛽ وقود قريب" data-fr="⛽ Carburant Proche" data-en="⛽ Nearby Fuel">⛽ وقود قريب</h3>
-<button class="btn" onclick="window.open('https://maps.google.com/?q=gas+station+near+me')">محطات وقود</button>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=gas+station+near+me')" data-ar="محطات وقود" data-fr="Stations-service" data-en="Gas Stations">محطات وقود</button>
 </div>
 
 <div class="box">
 <h3 data-ar="🗺️ ولايات موريتانيا 15" data-fr="🗺️ 15 Wilayas de Mauritanie" data-en="🗺️ 15 Wilayas of Mauritania">🗺️ ولايات موريتانيا 15</h3>
-<select onchange="window.open('https://maps.google.com/?q='+this.value)">
-<option>اختر ولاية / Choisis / Choose</option>
-<option value="Nouakchott">1 - نواكشوط</option>
-<option value="Nouadhibou">2 - داخلت نواذيبو</option>
-<option value="Atar">3 - آدرار - أطار</option>
-<option value="Chinguetti">4 - شنقيط</option>
-<option value="Kaedi">5 - كوركول - كيهيدي</option>
-<option value="Rosso Mauritania">6 - الترارزة - روصو</option>
-<option value="Kiffa">7 - العصابة - كيفة</option>
-<option value="Selibaby">8 - كيدي ماغا - سيليبابي</option>
-<option value="Aioun">9 - الحوض الغربي - العيون</option>
-<option value="Nema">10 - الحوض الشرقي - النعمة</option>
-<option value="Zouerate">11 - تيرس زمور - الزويرات</option>
-<option value="Akjoujt">12 - إينشيري - أكجوجت</option>
-<option value="Tidjikja">13 - تكانت - تجكجة</option>
-<option value="Boutilimit">14 - الترارزة - بوتلميت</option>
-<option value="Aleg">15 - لبراكنة - ألاك</option>
+<select id="wilayaSelect" onchange="window.open('https://maps.google.com/?q='+this.value)">
+<option data-ar="اختر ولاية" data-fr="Choisis une wilaya" data-en="Choose a wilaya">اختر ولاية</option>
+<option value="Nouakchott" data-ar="1 - نواكشوط" data-fr="1 - Nouakchott" data-en="1 - Nouakchott">1 - نواكشوط</option>
+<option value="Nouadhibou" data-ar="2 - داخلت نواذيبو" data-fr="2 - Dakhlet Nouadhibou" data-en="2 - Dakhlet Nouadhibou">2 - داخلت نواذيبو</option>
+<option value="Atar" data-ar="3 - آدرار - أطار" data-fr="3 - Adrar - Atar" data-en="3 - Adrar - Atar">3 - آدرار - أطار</option>
+<option value="Chinguetti" data-ar="4 - شنقيط" data-fr="4 - Chinguetti" data-en="4 - Chinguetti">4 - شنقيط</option>
+<option value="Kaedi" data-ar="5 - كوركول - كيهيدي" data-fr="5 - Gorgol - Kaédi" data-en="5 - Gorgol - Kaedi">5 - كوركول - كيهيدي</option>
+<option value="Rosso Mauritania" data-ar="6 - الترارزة - روصو" data-fr="6 - Trarza - Rosso" data-en="6 - Trarza - Rosso">6 - الترارزة - روصو</option>
+<option value="Kiffa" data-ar="7 - العصابة - كيفة" data-fr="7 - Assaba - Kiffa" data-en="7 - Assaba - Kiffa">7 - العصابة - كيفة</option>
+<option value="Selibaby" data-ar="8 - كيدي ماغا - سيليبابي" data-fr="8 - Guidimaka - Sélibaby" data-en="8 - Guidimakha - Selibaby">8 - كيدي ماغا - سيليبابي</option>
+<option value="Aioun" data-ar="9 - الحوض الغربي - العيون" data-fr="9 - Hodh El Gharbi - Aïoun" data-en="9 - Hodh El Gharbi - Aioun">9 - الحوض الغربي - العيون</option>
+<option value="Nema" data-ar="10 - الحوض الشرقي - النعمة" data-fr="10 - Hodh Ech Chargui - Néma" data-en="10 - Hodh Ech Chargui - Nema">10 - الحوض الشرقي - النعمة</option>
+<option value="Zouerate" data-ar="11 - تيرس زمور - الزويرات" data-fr="11 - Tiris Zemmour - Zouérate" data-en="11 - Tiris Zemmour - Zouerate">11 - تيرس زمور - الزويرات</option>
+<option value="Akjoujt" data-ar="12 - إينشيري - أكجوجت" data-fr="12 - Inchiri - Akjoujt" data-en="12 - Inchiri - Akjoujt">12 - إينشيري - أكجوجت</option>
+<option value="Tidjikja" data-ar="13 - تكانت - تجكجة" data-fr="13 - Tagant - Tidjikja" data-en="13 - Tagant - Tidjikja">13 - تكانت - تجكجة</option>
+<option value="Boutilimit" data-ar="14 - الترارزة - بوتلميت" data-fr="14 - Trarza - Boutilimit" data-en="14 - Trarza - Boutilimit">14 - الترارزة - بوتلميت</option>
+<option value="Aleg" data-ar="15 - لبراكنة - ألاك" data-fr="15 - Brakna - Aleg" data-en="15 - Brakna - Aleg">15 - لبراكنة - ألاك</option>
 </select>
 </div>
 
-<p style="color:#888;padding:20px">© 2026 Visit Mauritania V25 - By Mahfoudh</p>
+<p data-ar="© 2026 Visit Mauritania V26 - By Mahfoudh" data-fr="© 2026 Visit Mauritania V26 - Par Mahfoudh" data-en="© 2026 Visit Mauritania V26 - By Mahfoudh" style="color:#888;padding:20px">© 2026 Visit Mauritania V26 - By Mahfoudh</p>
 
 <script>
 function tick(){
@@ -111,7 +124,14 @@ document.getElementById('loc').innerHTML='📍 GPS: '+lat+','+lon+'<br><a style=
 function setLang(l){
 document.querySelectorAll('[data-ar]').forEach(e=>{e.innerText=e.getAttribute('data-'+l)});
 document.documentElement.dir = l=='ar' ? 'rtl' : 'ltr';
+document.documentElement.lang = l;
 }
+// العداد الفخم
+let c = parseInt(localStorage.getItem('v26count')||'1250')+1;
+localStorage.setItem('v26count',c);
+let el=document.getElementById('visitCount');
+let cur=0;
+let iv=setInterval(()=>{cur+=Math.ceil((c-cur)/20); if(cur>=c){cur=c; clearInterval(iv);} el.innerText=cur.toLocaleString();},30);
 </script>
 </body>
 </html>
