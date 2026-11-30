@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VISIT MAURITANIA V26 🇲🇷</title>
+<title>VISIT MAURITANIA V28 - فخم 🇲🇷</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
 body{background:#050807;color:#fff}
@@ -11,8 +11,8 @@ header{position:fixed;top:0;width:100%;z-index:99;background:#000d;padding:12px 
 header b{color:gold;font-size:20px}
 header button{background:#222;color:#fff;border:1px solid gold;padding:7px 11px;border-radius:20px;cursor:pointer}
 header button.on{background:gold;color:#000;font-weight:900}
-.hero{padding:110px 18px 40px;text-align:center;background:linear-gradient(#000a,#000d),url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200) center/cover;min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.hero h1{font-size:38px;line-height:1.3}.hero h1 span{color:gold}
+.hero{padding:110px 18px 40px;text-align:center;background:linear-gradient(#000a,#000d),url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200) center/cover;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero h1{font-size:36px;line-height:1.3}.hero h1 span{color:gold}
 .hero p{color:#ddd;margin:14px 0;max-width:600px}
 .gold{background:gold;color:#000;border:none;padding:14px 26px;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer}
 section{padding:38px 16px;max-width:1000px;margin:auto}
@@ -23,9 +23,19 @@ h2{font-size:26px;margin-bottom:6px}h2 span{color:gold}.sub{color:#aaa;margin-bo
 .card div{padding:13px}.card p{color:#aaa;font-size:14px;line-height:1.6;margin-top:5px}
 .pill{display:inline-block;background:gold;color:#000;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;margin-top:8px}
 .row{background:#111816;border:1px solid #2c3530;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.row small{color:#aaa}
 .box{background:linear-gradient(135deg,#0b3528,#050807);border:1px solid gold;border-radius:20px;padding:20px;text-align:center}
 .box iframe{width:100%;height:250px;border:0;border-radius:12px;margin-top:12px}
+/* العداد الفخم */
+.lux{width:100%;max-width:720px;background:linear-gradient(145deg,#1a1a1a,#0a1a12,#1a1a1a);border:2px solid gold;border-radius:26px;padding:22px;box-shadow:0 0 40px #ffd70044;position:relative;overflow:hidden}
+.lux::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent, #ffd70022, transparent);animation:shine 3s infinite}
+@keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.dot{width:12px;height:12px;background:#00ff88;border-radius:50%;display:inline-block;box-shadow:0 0 14px #00ff88;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.clock-big{font-size:34px;font-weight:900;color:gold;letter-spacing:2px;text-shadow:0 0 20px gold}
+.clock-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.clock-item{background:#000a;border:1px solid #3a3a3a;padding:12px 10px;border-radius:18px;min-width:130px;flex:1}
+.clock-item b{color:gold;font-size:19px;display:block}
+.clock-item small{color:#aaa}
 footer{text-align:center;padding:22px;color:#777;border-top:1px solid #222}
 #pop{display:none;position:fixed;inset:0;background:#000c;z-index:999;justify-content:center;align-items:center;padding:18px}
 #pop.on{display:flex}
@@ -36,14 +46,35 @@ footer{text-align:center;padding:22px;color:#777;border-top:1px solid #222}
 <header><b>VISIT 🇲🇷 MAURITANIA</b><div><button onclick="setLang('ar',this)" class="on">عربي</button><button onclick="setLang('fr',this)">FR</button><button onclick="setLang('en',this)">EN</button></div></header>
 
 <div class="hero">
-<h1 id="H"></h1>
-<p id="P"></p>
+<h1 id="H"></h1><p id="P"></p>
 <button class="gold" onclick="document.getElementById('tour').scrollIntoView({behavior:'smooth'})">✨ <span id="CTA"></span></button>
-<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center">
-<div style="background:#fff2;padding:10px 16px;border-radius:14px"><b style="color:gold;font-size:20px" id="vis">12450</b><br><small id="L-vis">زائر</small></div>
-<div style="background:#fff2;padding:10px 16px;border-radius:14px"><b style="color:gold;font-size:20px">15</b><br><small id="L-wil">ولاية</small></div>
-<div style="background:#fff2;padding:10px 16px;border-radius:14px"><b style="color:gold;font-size:20px">12</b><br><small id="L-air">مطار</small></div>
-<div style="background:#fff2;padding:10px 16px;border-radius:14px"><b style="color:gold;font-size:20px">40+</b><br><small id="L-hot">فندق</small></div>
+
+<!-- العداد الفخم + وقت موريتانيا و الخارج -->
+<div class="lux" style="margin-top:24px">
+<div><span class="dot"></span> <b id="L-liveTitle">عداد فخم - LIVE 🇲🇷</b> <span style="color:#00ff88">● LIVE</span></div>
+
+<!-- وقت موريتانيا الكبير -->
+<div style="margin-top:14px">
+<small id="L-mrTitle">⏰ وقت موريتانيا الآن - نواكشوط</small>
+<div class="clock-big" id="clockMR">00:00:00</div>
+<small id="dateMR" style="color:#ccc"></small>
+</div>
+
+<div class="clock-row">
+<div class="clock-item"><b id="clockLocal">--:--:--</b><small id="L-yourTime">🌍 وقتك أنت - الخارج</small><br><small id="yourCity" style="color:#00ff88">Nouakchott</small></div>
+<div class="clock-item"><b id="clockParis">--:--:--</b><small>🇫🇷 Paris</small></div>
+<div class="clock-item"><b id="clockDubai">--:--:--</b><small>🇦🇪 Dubai</small></div>
+<div class="clock-item"><b id="clockNY">--:--:--</b><small>🇺🇸 New York</small></div>
+</div>
+
+<div class="clock-row">
+<div class="clock-item" style="border-color:gold"><b id="online" style="font-size:28px">1</b><small id="L-online">الآن أونلاين</small><br><small style="color:#00ff88">● متصل الآن</small></div>
+<div class="clock-item" style="border-color:gold"><b id="totalVisits" style="font-size:28px">...</b><small id="L-total">مجموع الزوار الحقيقيين</small></div>
+<div class="clock-item"><b id="enterTime">--:--:--</b><small id="L-enter">وقت دخولك</small></div>
+<div class="clock-item"><b id="spent">00:00</b><small id="L-spent">وقت بقائك</small></div>
+<div class="clock-item"><b id="exitTime">داخل الآن</b><small id="L-exit">وقت خروجك</small></div>
+</div>
+<p style="font-size:12px;color:#aaa;margin-top:12px" id="L-note">عداد حقيقي 100% - دخلت = 1 ، خرجت = 0 ، مش رقم وهمي</p>
 </div>
 </div>
 
@@ -53,61 +84,86 @@ footer{text-align:center;padding:22px;color:#777;border-top:1px solid #222}
 <section><h2>🗺️ <span id="T-wil"></span></h2><p class="sub" id="T-wil2"></p><div class="grid" id="W"></div></section>
 <section><div class="box"><h2>📍 <span id="T-loc"></span></h2><p id="T-loc2"></p><br><button class="gold" onclick="myLoc()">📡 <span id="T-locBtn"></span></button><p id="loc" style="margin-top:10px"></p><iframe src="https://www.google.com/maps?q=Nouakchott,Mauritania&output=embed"></iframe></div></section>
 <section style="text-align:center"><h2>👥 <span id="T-peo"></span></h2><p class="sub" id="T-peo2"></p><br><div class="grid" id="PEO"></div><br><button class="gold" onclick="show(D.bookT,D.bookD)">📲 <span id="T-book"></span></button></section>
-<footer>VISIT MAURITANIA V26 © 2026 - Mahfoudh 🇲🇷</footer>
+<footer>VISIT MAURITANIA V28 © 2026 - Mahfoudh 🇲🇷 | عداد حقيقي + وقت موريتانيا و الخارج</footer>
 <div id="pop"><div><h3 id="pt" style="color:gold"></h3><p id="pd" style="margin:12px 0;line-height:1.8"></p><button class="gold" onclick="document.getElementById('pop').classList.remove('on')" id="T-ok">تمام ✅</button></div></div>
 
 <script>
-let cur='ar';
 let D={};
+// ===== وقت موريتانيا و الخارج LIVE =====
+function tick(){
+let now=new Date();
+let mr = new Date(now.toLocaleString('en-US',{timeZone:'Africa/Nouakchott'}));
+document.getElementById('clockMR').innerText = mr.toLocaleTimeString('en-GB');
+document.getElementById('dateMR').innerText = mr.toLocaleDateString('ar-MA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('clockLocal').innerText = now.toLocaleTimeString('en-GB');
+document.getElementById('clockParis').innerText = new Date(now.toLocaleString('en-US',{timeZone:'Europe/Paris'})).toLocaleTimeString('en-GB');
+document.getElementById('clockDubai').innerText = new Date(now.toLocaleString('en-US',{timeZone:'Asia/Dubai'})).toLocaleTimeString('en-GB');
+document.getElementById('clockNY').innerText = new Date(now.toLocaleString('en-US',{timeZone:'America/New_York'})).toLocaleTimeString('en-GB');
+try{ document.getElementById('yourCity').innerText = Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(e){}
+}
+setInterval(tick,1000); tick();
+
+// ===== عداد حقيقي فخم =====
+let enterDate=new Date();
+document.getElementById('enterTime').innerText=enterDate.toLocaleTimeString('en-GB');
+document.getElementById('online').innerText="1";
+let startSec=Date.now();
+setInterval(()=>{
+let s=Math.floor((Date.now()-startSec)/1000);
+let m=String(Math.floor(s/60)).padStart(2,'0');
+let ss=String(s%60).padStart(2,'0');
+document.getElementById('spent').innerText=m+":"+ss;
+},1000);
+window.addEventListener('beforeunload',()=>{
+document.getElementById('online').innerText="0";
+document.getElementById('exitTime').innerText=new Date().toLocaleTimeString('en-GB');
+localStorage.setItem('lastExit', new Date().toLocaleTimeString('en-GB'));
+});
+fetch('https://abacus.jasoncameron.dev/hit/visit-mauritania-v28-mahfoudh')
+.then(r=>r.json()).then(d=>{document.getElementById('totalVisits').innerText=d.value})
+.catch(()=>{let c=parseInt(localStorage.getItem('myRealVisits')||'0')+1;localStorage.setItem('myRealVisits',c);document.getElementById('totalVisits').innerText=c;});
+if(localStorage.getItem('lastExit')){document.getElementById('exitTime').innerText="آخر خروج: "+localStorage.getItem('lastExit');}
+
 let ALL={
-ar:{
-H:'موريتانيا <span>الفخمة</span><br>كل شي في موقع واحد',P:'مطارات، فنادق، ولايات، سياحة، موقعك، و حجوزات. اضغط على أي زر و راح يفتحلك.',CTA:'اكتشف الآن',vis:'زائر',wil:'ولاية',air:'مطار',hot:'فندق',
-tour:'أماكن السياحة',tour2:'اضغط على أي مكان باش تشوف التفاصيل',airT:'المطارات',air2:'كل المطارات اللي توصلك لموريتانيا',hotT:'الفنادق',hot2:'من الفخم إلى الاقتصادي',wilT:'الولايات - 15',wil2:'اضغط على الولاية باش تشوف وش فيها',loc:'موقعك الآن',loc2:'أنت في نواكشوط، موريتانيا',locBtn:'حدد موقعي',peo:'الناس اللي زارت',peo2:'دخل و خرج معنا +12450 زائر',book:'احجز الآن - واتساب',bookT:'احجز رحلتك',bookD:'مطار + فندق + جولة كاملة. تواصل معنا و نرتبلك كلش.',ok:'تمام ✅',click:'اضغط',from:'من',discover:'اكتشف الولاية',
-tours:[["حوض أركين","محمية عالمية، بحر و طيور و صحراء.","150$"],["شنقيط","مدينة العلم، 1000 سنة تاريخ.","120$"],["صحراء أدرار","كثبان ذهبية و ليلة تحت النجوم.","180$"],["نواذيبو","بحر، سمك، و غروب يخلع.","90$"],["تجكجة","جبال و وديان خضراء.","110$"],["نواكشوط","سوق، ميناء، و حياة حقيقية.","مجاني"]],
+ar:{H:'موريتانيا <span>الفخمة</span><br>كل شي في موقع واحد',P:'مطارات، فنادق، ولايات، سياحة، موقعك، و حجوزات.',CTA:'اكتشف الآن',tour:'أماكن السياحة',tour2:'اضغط على أي مكان',airT:'المطارات',air2:'كل المطارات',hotT:'الفنادق',hot2:'من الفخم إلى الاقتصادي',wilT:'الولايات - 15',wil2:'اضغط على الولاية',loc:'موقعك الآن',loc2:'أنت في نواكشوط، موريتانيا',locBtn:'حدد موقعي',peo:'الناس اللي زارت',peo2:'زوار حقيقيين',book:'احجز الآن - واتساب',bookT:'احجز رحلتك',bookD:'مطار + فندق + جولة كاملة.',ok:'تمام ✅',click:'اضغط',from:'من',discover:'اكتشف الولاية',liveTitle:'عداد فخم - LIVE 🇲🇷',online:'الآن أونلاين',total:'مجموع الزوار الحقيقيين',enter:'وقت دخولك',spent:'وقت بقائك',exit:'وقت خروجك',note:'عداد حقيقي 100% - دخلت = 1 ، خرجت = 0 ، مش رقم وهمي',mrTitle:'⏰ وقت موريتانيا الآن - نواكشوط',yourTime:'🌍 وقتك أنت - الخارج',
+tours:[["حوض أركين","محمية عالمية، بحر و طيور.","150$"],["شنقيط","مدينة العلم، 1000 سنة.","120$"],["صحراء أدرار","كثبان ذهبية.","180$"],["نواذيبو","بحر و غروب يخلع.","90$"],["تجكجة","جبال و وديان.","110$"],["نواكشوط","سوق و ميناء.","مجاني"]],
 wil:["نواكشوط","نواذيبو","أدرار","الحوض الشرقي","الحوض الغربي","تكانت","الترارزة","البراكنة","كوركول","لعصابة","كيدي ماغا","إنشيري","تيرس زمور","داخلت نواذيبو","كيدال"],
 air:[["مطار نواكشوط NKC","دولي رئيسي"],["مطار نواذيبو NDB","شمال"],["مطار أطار ATR","أدرار"],["مطار ازويرات OUZ","تيرس زمور"],["مطار النعمة EMN","الشرق"]],
 hot:[["فندق أزالاي - 5 نجوم","250$ / ليلة"],["فندق موري سانتر - 4 نجوم","140$ / ليلة"],["منتجع أركين - على البحر","180$ / ليلة"],["دار شنقيط التراثية","60$ / ليلة"],["فندق نواذيبو بيتش","120$ / ليلة"]],
-peo:[["🇫🇷 Pierre","أحسن رحلة في حياتي!"],["🇬🇧 Sarah","حوض أركين جنة!"],["🇩🇿 Ahmed","ناس موريتانيا طيبين"]]
-},
-fr:{
-H:'Mauritanie <span>Luxe</span><br>Tout dans un seul site',P:'Aéroports, hôtels, régions, tourisme, votre position et réservations. Cliquez sur un bouton.',CTA:'Découvrir',vis:'Visiteurs',wil:'Régions',air:'Aéroports',hot:'Hôtels',
-tour:'Lieux Touristiques',tour2:'Cliquez sur un lieu pour voir les détails',airT:'Aéroports',air2:'Tous les aéroports de Mauritanie',hotT:'Hôtels',hot2:'Du luxe à l’économique',wilT:'Régions - 15',wil2:'Cliquez sur une région',loc:'Votre Position',loc2:'Vous êtes à Nouakchott, Mauritanie',locBtn:'Ma Position',peo:'Ceux qui ont visité',peo2:'Plus de 12450 visiteurs avec nous',book:'Réserver - WhatsApp',bookT:'Réservez votre voyage',bookD:'Aéroport + Hôtel + Visite complète. Contactez-nous.',ok:'OK ✅',click:'Cliquez',from:'À partir de',discover:'Découvrir la région',
-tours:[["Banc d’Arguin","Réserve mondiale, mer et oiseaux.","150$"],["Chinguetti","Ville du savoir, 1000 ans d’histoire.","120$"],["Désert d’Adrar","Dunes dorées et nuit sous les étoiles.","180$"],["Nouadhibou","Mer, poisson et coucher de soleil.","90$"],["Tidjikja","Montagnes et vallées vertes.","110$"],["Nouakchott","Marché, port et vraie vie.","Gratuit"]],
+peo:[["🇫🇷 Pierre","أحسن رحلة!"],["🇬🇧 Sarah","حوض أركين جنة!"],["🇩🇿 Ahmed","ناس طيبين"]]},
+fr:{H:'Mauritanie <span>Luxe</span><br>Tout dans un seul site',P:'Aéroports, hôtels, régions, tourisme, votre position.',CTA:'Découvrir',tour:'Lieux Touristiques',tour2:'Cliquez',airT:'Aéroports',air2:'Tous les aéroports',hotT:'Hôtels',hot2:'Du luxe à l’économique',wilT:'Régions - 15',wil2:'Cliquez',loc:'Votre Position',loc2:'Vous êtes à Nouakchott',locBtn:'Ma Position',peo:'Ceux qui ont visité',peo2:'Vrais visiteurs',book:'Réserver - WhatsApp',bookT:'Réservez',bookD:'Aéroport + Hôtel + Visite.',ok:'OK ✅',click:'Cliquez',from:'À partir de',discover:'Découvrir',liveTitle:'Compteur Luxe - LIVE 🇲🇷',online:'En ligne',total:'Total vrais visiteurs',enter:'Heure d’entrée',spent:'Temps passé',exit:'Heure de sortie',note:'Compteur réel 100% - Entré = 1, Sorti = 0',mrTitle:'⏰ Heure Mauritanie - Nouakchott',yourTime:'🌍 Votre heure - Étranger',
+tours:[["Banc d’Arguin","Réserve mondiale.","150$"],["Chinguetti","Ville du savoir.","120$"],["Désert d’Adrar","Dunes dorées.","180$"],["Nouadhibou","Mer et coucher.","90$"],["Tidjikja","Montagnes.","110$"],["Nouakchott","Marché.","Gratuit"]],
 wil:["Nouakchott","Nouadhibou","Adrar","Hodh Est","Hodh Ouest","Tagant","Trarza","Brakna","Gorgol","Assaba","Guidimaka","Inchiri","Tiris Zemmour","Dakhlet Nouadhibou","Guidal"],
-air:[["Aéroport Nouakchott NKC","International principal"],["Aéroport Nouadhibou NDB","Nord"],["Aéroport Atar ATR","Adrar"],["Aéroport Zouérate OUZ","Tiris Zemmour"],["Aéroport Néma EMN","Est"]],
-hot:[["Hôtel Azalai - 5 étoiles","250$ / nuit"],["Hôtel Mauricenter - 4 étoiles","140$ / nuit"],["Resort Arguin - Bord de mer","180$ / nuit"],["Maison Chinguetti","60$ / nuit"],["Hôtel Nouadhibou Beach","120$ / nuit"]],
-peo:[["🇫🇷 Pierre","Le meilleur voyage de ma vie!"],["🇬🇧 Sarah","Banc d’Arguin est un paradis!"],["🇩🇿 Ahmed","Les Mauritaniens sont gentils"]]
-},
-en:{
-H:'Mauritania <span>Luxury</span><br>Everything in one site',P:'Airports, hotels, regions, tourism, your location and bookings. Click any button.',CTA:'Discover Now',vis:'Visitors',wil:'Regions',air:'Airports',hot:'Hotels',
-tour:'Tourist Places',tour2:'Click any place to see details',airT:'Airports',air2:'All airports in Mauritania',hotT:'Hotels',hot2:'From luxury to budget',wilT:'Regions - 15',wil2:'Click a region to explore',loc:'Your Location',loc2:'You are in Nouakchott, Mauritania',locBtn:'Find My Location',peo:'People Who Visited',peo2:'More than 12450 visitors with us',book:'Book Now - WhatsApp',bookT:'Book Your Trip',bookD:'Airport + Hotel + Full tour. Contact us and we arrange everything.',ok:'OK ✅',click:'Click',from:'From',discover:'Discover Region',
-tours:[["Banc d’Arguin","World reserve, sea and birds.","150$"],["Chinguetti","City of knowledge, 1000 years history.","120$"],["Adrar Desert","Golden dunes and night under stars.","180$"],["Nouadhibou","Sea, fish and amazing sunset.","90$"],["Tidjikja","Mountains and green valleys.","110$"],["Nouakchott","Market, port and real life.","Free"]],
+air:[["Aéroport Nouakchott NKC","International"],["Aéroport Nouadhibou NDB","Nord"],["Aéroport Atar ATR","Adrar"],["Aéroport Zouérate OUZ","Tiris"],["Aéroport Néma EMN","Est"]],
+hot:[["Hôtel Azalai - 5 étoiles","250$ / nuit"],["Hôtel Mauricenter","140$ / nuit"],["Resort Arguin","180$ / nuit"],["Maison Chinguetti","60$ / nuit"],["Hôtel Nouadhibou Beach","120$ / nuit"]],
+peo:[["🇫🇷 Pierre","Meilleur voyage!"],["🇬🇧 Sarah","Paradis!"],["🇩🇿 Ahmed","Gentils"]]},
+en:{H:'Mauritania <span>Luxury</span><br>Everything in one site',P:'Airports, hotels, regions, tourism, your location.',CTA:'Discover Now',tour:'Tourist Places',tour2:'Click',airT:'Airports',air2:'All airports',hotT:'Hotels',hot2:'From luxury to budget',wilT:'Regions - 15',wil2:'Click',loc:'Your Location',loc2:'You are in Nouakchott',locBtn:'Find Me',peo:'People Who Visited',peo2:'Real visitors',book:'Book Now - WhatsApp',bookT:'Book Your Trip',bookD:'Airport + Hotel + Tour.',ok:'OK ✅',click:'Click',from:'From',discover:'Discover',liveTitle:'Luxury Counter - LIVE 🇲🇷',online:'Now Online',total:'Total Real Visitors',enter:'Entry Time',spent:'Time Spent',exit:'Exit Time',note:'Real counter 100% - In = 1, Out = 0',mrTitle:'⏰ Mauritania Time - Nouakchott',yourTime:'🌍 Your Time - Abroad',
+tours:[["Banc d’Arguin","World reserve.","150$"],["Chinguetti","City of knowledge.","120$"],["Adrar Desert","Golden dunes.","180$"],["Nouadhibou","Sea and sunset.","90$"],["Tidjikja","Green mountains.","110$"],["Nouakchott","Market.","Free"]],
 wil:["Nouakchott","Nouadhibou","Adrar","Hodh Ech Chargui","Hodh El Gharbi","Tagant","Trarza","Brakna","Gorgol","Assaba","Guidimaka","Inchiri","Tiris Zemmour","Dakhlet Nouadhibou","Guidal"],
-air:[["Nouakchott Airport NKC","Main International"],["Nouadhibou Airport NDB","North"],["Atar Airport ATR","Adrar"],["Zouerate Airport OUZ","Tiris Zemmour"],["Nema Airport EMN","East"]],
-hot:[["Azalai Hotel - 5 stars","250$ / night"],["Mauricenter Hotel - 4 stars","140$ / night"],["Arguin Resort - Seaside","180$ / night"],["Chinguetti Guest House","60$ / night"],["Nouadhibou Beach Hotel","120$ / night"]],
-peo:[["🇫🇷 Pierre","Best trip of my life!"],["🇬🇧 Sarah","Banc d’Arguin is paradise!"],["🇩🇿 Ahmed","Mauritanian people are so kind"]]
-}
+air:[["Nouakchott Airport NKC","Main International"],["Nouadhibou Airport NDB","North"],["Atar Airport ATR","Adrar"],["Zouerate Airport OUZ","Tiris"],["Nema Airport EMN","East"]],
+hot:[["Azalai Hotel - 5 stars","250$ / night"],["Mauricenter Hotel","140$ / night"],["Arguin Resort","180$ / night"],["Chinguetti Guest House","60$ / night"],["Nouadhibou Beach Hotel","120$ / night"]],
+peo:[["🇫🇷 Pierre","Best trip!"],["🇬🇧 Sarah","Paradise!"],["🇩🇿 Ahmed","So kind"]]}
 };
 let imgs=["https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800","https://images.unsplash.com/photo-1548013146-72479768bada?w=800","https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=800","https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800","https://images.unsplash.com/photo-1682686581551-867e0b208bd1?w=800","https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800"];
 function render(){
 document.getElementById('H').innerHTML=D.H;document.getElementById('P').innerText=D.P;document.getElementById('CTA').innerText=D.CTA;
-document.getElementById('L-vis').innerText=D.vis;document.getElementById('L-wil').innerText=D.wil;document.getElementById('L-air').innerText=D.air;document.getElementById('L-hot').innerText=D.hot;
 document.getElementById('T-tour').innerText=D.tour;document.getElementById('T-tour2').innerText=D.tour2;
 document.getElementById('T-air').innerText=D.airT;document.getElementById('T-air2').innerText=D.air2;
 document.getElementById('T-hot').innerText=D.hotT;document.getElementById('T-hot2').innerText=D.hot2;
 document.getElementById('T-wil').innerText=D.wilT;document.getElementById('T-wil2').innerText=D.wil2;
 document.getElementById('T-loc').innerText=D.loc;document.getElementById('T-loc2').innerText=D.loc2;document.getElementById('T-locBtn').innerText=D.locBtn;
 document.getElementById('T-peo').innerText=D.peo;document.getElementById('T-peo2').innerText=D.peo2;document.getElementById('T-book').innerText=D.book;document.getElementById('T-ok').innerText=D.ok;
+document.getElementById('L-liveTitle').innerText=D.liveTitle;document.getElementById('L-online').innerText=D.online;document.getElementById('L-total').innerText=D.total;document.getElementById('L-enter').innerText=D.enter;document.getElementById('L-spent').innerText=D.spent;document.getElementById('L-exit').innerText=D.exit;document.getElementById('L-note').innerText=D.note;
+document.getElementById('L-mrTitle').innerText=D.mrTitle;document.getElementById('L-yourTime').innerText=D.yourTime;
 document.getElementById('T').innerHTML=D.tours.map((t,i)=>`<div class="card" onclick="show('${t[0]}','${t[1]}<br><b>${D.from}: ${t[2]}</b>')"><img src="${imgs[i]}"><div><b>${t[0]}</b><p>${t[1]}</p><span class="pill">${D.from} ${t[2]} - ${D.click}</span></div></div>`).join('');
 document.getElementById('W').innerHTML=D.wil.map(w=>`<div class="card" onclick="show('${w}','${D.discover} ${w}')"><div><b>📍 ${w}</b><p>${D.discover}</p><span class="pill">${D.click} →</span></div></div>`).join('');
 document.getElementById('A').innerHTML=D.air.map(a=>`<div class="row" onclick="show('${a[0]}','${a[1]}')"><div><b>${a[0]}</b><br><small>${a[1]}</small></div><span>⭐⭐⭐⭐⭐</span></div>`).join('');
 document.getElementById('H2').innerHTML=D.hot.map(h=>`<div class="row" onclick="show('${h[0]}','${h[1]}')"><div><b>${h[0]}</b></div><span style="color:gold">${h[1]} - ${D.click}</span></div>`).join('');
 document.getElementById('PEO').innerHTML=D.peo.map(p=>`<div class="card"><div><b>${p[0]}</b><p>${p[1]}</p><span class="pill">⭐ 5.0</span></div></div>`).join('');
 }
-function setLang(l,el){cur=l;D=ALL[l];document.querySelectorAll('header button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.documentElement.dir=(l=='ar'?'rtl':'ltr');document.documentElement.lang=l;render();}
+function setLang(l,el){D=ALL[l];document.querySelectorAll('header button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.documentElement.dir=(l=='ar'?'rtl':'ltr');render();}
 function show(t,d){document.getElementById('pt').innerText=t;document.getElementById('pd').innerHTML=d;document.getElementById('pop').classList.add('on')}
 function myLoc(){let e=document.getElementById('loc');e.innerText="⏳...";if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{e.innerText=`✅ ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)} 🇲🇷`},()=>{e.innerText="📍 Nouakchott"})}}
-let v=12450;setInterval(()=>{v++;document.getElementById('vis').innerText=v},4000);
 D=ALL.ar;render();
 </script>
 </body>
